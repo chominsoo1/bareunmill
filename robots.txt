@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://chominsoo1.github.io/bareunmill/sitemap.xml
