@@ -563,6 +563,53 @@
     .tool-card strong { display: block; font-size: 0.93rem; margin-bottom: 3px; }
     .tool-card span { font-size: 0.82rem; color: var(--muted); }
 
+    .equip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .equip-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .equip-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+
+    .equip-role {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+
+    .equip-card strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .equip-card p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
     footer {
       text-align: center;
       margin-top: 28px;
@@ -584,6 +631,7 @@
       .pillars { grid-template-columns: 1fr; }
       .info-grid { grid-template-columns: 1fr; }
       .tools-grid { grid-template-columns: 1fr; }
+      .equip-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -804,34 +852,28 @@
 
     <section class="card">
       <div class="sec-head">
-        <h2>바른밀제빵소 온라인 도구</h2>
-        <span>가이드 · 계산기</span>
+        <h2>주방 장비 라인업</h2>
+        <span>오븐 · 도우컨 · 믹서</span>
       </div>
-      <div class="tools-grid">
-        <a class="tool-card" href="order/">
-          <strong>당일 빵 라인업 &amp; 주문</strong>
-          <span>메뉴·가격·원산지 확인 및 전화 예약</span>
-        </a>
-        <a class="tool-card" href="guide/">
-          <strong>빵 보관 · 데우기 가이드</strong>
-          <span>식사빵·식빵·소금빵 냉동·해동 팁</span>
-        </a>
-        <a class="tool-card" href="calc/">
-          <strong>베이커스 % &amp; DDT 계산기</strong>
-          <span>제빵사·홈베이커용 반죽 물온도 계산기</span>
-        </a>
-        <a class="tool-card" href="convert/">
-          <strong>제빵 재료 만능 환산기</strong>
-          <span>이스트·유제품·당류·달걀 8종 환산</span>
-        </a>
-        <a class="tool-card" href="bake/">
-          <strong>반죽 분할 · 르방 피딩 도구</strong>
-          <span>분할 손실 계산 및 르방 비율별 안내</span>
-        </a>
-        <a class="tool-card" href="oven/">
-          <strong>오븐 온도 · 시간 변환기</strong>
-          <span>데크·컨벡션·가정용 오븐 환산</span>
-        </a>
+      <div class="equip-grid">
+        <div class="equip-card">
+          <img src="assets/equip_miwe_oven.jpg" alt="독일 미베 MIWE 3단 4매 데크오븐" />
+          <div class="equip-role">DECK OVEN</div>
+          <strong>독일 미베(MIWE) 3단 4매</strong>
+          <p>스팀과 복사열 밸런스가 뛰어나 사워도우의 깊은 크러스트를 완성합니다.</p>
+        </div>
+        <div class="equip-card">
+          <img src="assets/equip_everest_conditioner.jpg" alt="에베레스트 EVEREST 36매 도우컨디셔너" />
+          <div class="equip-role">DOUGH CONDITIONER</div>
+          <strong>에베레스트 36매 도우컨디셔너</strong>
+          <p>온도와 습도를 정밀하게 제어해 저온 발효의 풍미를 끌어올립니다.</p>
+        </div>
+        <div class="equip-card">
+          <img src="assets/equip_polin_mixer.jpg" alt="이탈리아 폴린 POLIN 스파이럴 믹서" />
+          <div class="equip-role">SPIRAL MIXER</div>
+          <strong>이탈리아 폴린(POLIN) 믹서</strong>
+          <p>반죽 온도 상승을 억제하면서 탄력 있는 글루텐 구조를 잡아줍니다.</p>
+        </div>
       </div>
     </section>
 
