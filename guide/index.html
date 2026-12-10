@@ -50,15 +50,19 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 18px;
       background: rgba(251, 248, 243, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px 18px;
     }
     .brand {
       font-family: var(--serif);
@@ -508,8 +512,10 @@
 
   <!-- 상단 바 -->
   <header class="site-header">
-    <a class="brand" href="../">바른밀제빵소</a>
-    <span class="header-sub">빵 보관 · 데우는 법 가이드</span>
+    <div class="header-inner">
+      <a class="brand" href="../">바른밀제빵소</a>
+      <span class="header-sub">빵 보관 · 데우는 법 가이드</span>
+    </div>
   </header>
 
   <main class="page">
