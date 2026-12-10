@@ -124,6 +124,7 @@
       box-shadow: 0 1px 2px rgba(44, 30, 22, 0.1);
     }
     .seg-note {
+      display: none;
       padding: 7px 18px 0;
       font-size: 10.5px;
       color: var(--muted);
@@ -546,7 +547,7 @@
     <button type="button" class="delivery-tab" id="tab-quick" onclick="selectDelivery('quick')">퀵 배달</button>
     <button type="button" class="delivery-tab" id="tab-group" onclick="selectDelivery('group')">단체 예약</button>
   </nav>
-  <p class="seg-note" id="seg-note">매장에서 직접 수령</p>
+  <p class="seg-note" id="seg-note"></p>
 
   <!-- 메뉴 -->
   <section class="menu-section">
@@ -676,7 +677,7 @@
       <div><dt>정기휴무</dt><dd>월·화</dd></div>
       <div><dt>전화 주문</dt><dd><a href="tel:051-742-1088">051-742-1088</a></dd></div>
     </dl>
-    <p class="hours-note">점심 수령분은 오전 10:30 주문 마감(12:00 수령)이며, 영업시간 중에만 전화 연결이 됩니다.</p>
+    <p class="hours-note">점심 수령분은 오전 10:30 주문 마감, 12:00 수령입니다.</p>
 
     <h2>원산지</h2>
     <table class="origin-table">
@@ -720,7 +721,7 @@
   <!-- 주문 확인 모달 -->
   <div class="modal-overlay" id="order-modal">
     <div class="modal-content">
-      <div class="modal-eyebrow">ORDER SHEET</div>
+      <div class="modal-eyebrow">주문 확인</div>
       <div class="modal-title">선택하신 빵 주문서</div>
       <div class="modal-desc">수령 방식과 주문 내역을 확인해 주세요.</div>
 
@@ -748,7 +749,6 @@
     };
 
     const deliveryNotes = {
-      pickup: '매장에서 직접 수령',
       quick: '거리별 배차비 별도 · 당일 배송',
       group: '전화 상담 후 예약'
     };
@@ -757,7 +757,14 @@
       currentDelivery = type;
       document.querySelectorAll('.delivery-tab').forEach(el => el.classList.remove('active'));
       document.getElementById('tab-' + type).classList.add('active');
-      document.getElementById('seg-note').innerText = deliveryNotes[type];
+      const note = document.getElementById('seg-note');
+      if (deliveryNotes[type]) {
+        note.innerText = deliveryNotes[type];
+        note.style.display = 'block';
+      } else {
+        note.innerText = '';
+        note.style.display = 'none';
+      }
     }
 
     const menus = {
@@ -819,7 +826,7 @@
         return {
           open: false,
           badge: hour < 11 ? '영업 준비 중' : '영업 종료',
-          reasonText: '<strong>현재는 전화 주문 가능 시간이 아닙니다</strong><br>전화 주문 가능 시간은 영업일(수~일) <strong>오전 11:00 ~ 오후 20:00</strong>입니다.<br>매장 오픈 준비 후 11시부터 통화가 연결됩니다.',
+          reasonText: '<strong>현재는 전화 주문 시간이 아닙니다</strong><br>영업일(수~일) <strong>11:00 – 20:00</strong>에 전화 주문이 가능합니다.',
           btnText: '전화주문 대기 (오전 11:00 오픈)'
         };
       }
