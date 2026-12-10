@@ -840,6 +840,7 @@
       const st = checkStoreHours();
       const badge = document.getElementById('top-status-badge');
       badge.innerText = st.badge;
+      badge.classList.remove('is-open', 'is-closed');
       badge.classList.add(st.open ? 'is-open' : 'is-closed');
     }
     initStatusBadge();
